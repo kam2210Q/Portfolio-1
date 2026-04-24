@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kishore Portfolio</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
+html{scroll-behavior:smooth}
+
+/* 🌈 ANIMATED BACKGROUND */
+body{
+  background:linear-gradient(270deg,#0f172a,#1e293b,#0ea5e9,#9333ea);
+  background-size:800% 800%;
+  animation:bgMove 10s ease infinite;
+  color:white;
+}
+
+@keyframes bgMove{
+  0%{background-position:0%}
+  50%{background-position:100%}
+  100%{background-position:0%}
+}
+
+/* NAVBAR */
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  padding:15px;
+  background:rgba(0,0,0,0.5);
+  backdrop-filter:blur(10px);
+}
+
+/* HERO */
+.hero{
+  text-align:center;
+  padding:80px 20px;
+}
+
+.hero h1 span{
+  color:#00ffff;
+  animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+  from{text-shadow:0 0 10px #00ffff}
+  to{text-shadow:0 0 25px #9333ea}
+}
+
+/* SECTION */
+section{
+  padding:50px 10%;
+}
+
+/* GLASS CARD */
+.card{
+  background:rgba(255,255,255,0.1);
+  backdrop-filter:blur(10px);
+  border-radius:15px;
+  padding:20px;
+  margin:15px 0;
+  transition:0.4s;
+}
+
+.card:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 20px #00ffff;
+}
+
+/* TIMELINE */
+.timeline{
+  border-left:3px solid #00ffff;
+  padding-left:20px;
+}
+
+.timeline-item{
+  margin-bottom:20px;
+}
+
+/* SKILL BAR */
+.skill{
+  margin:10px 0;
+}
+
+.bar{
+  width:100%;
+  height:10px;
+  background:#333;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.fill{
+  height:100%;
+  background:linear-gradient(90deg,#00ffff,#9333ea);
+  width:0;
+  animation:fillBar 2s forwards;
+}
+
+@keyframes fillBar{
+  to{width:var(--level)}
+}
+
+/* FADE */
+.fade{
+  opacity:0;
+  transform:translateY(40px);
+  transition:1s;
+}
+.fade.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  section{padding:30px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav class="navbar">
+  <h2>Kishore</h2>
+  <div>
+    <a href="#">Home</a>
+    <a href="#edu">Education</a>
+    <a href="#exp">Experience</a>
+    <a href="#skills">Skills</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero fade">
+  <h1>Hello, I'm <span>Kishore</span></h1>
+  <p>EEE Student | Web Developer | Tech Enthusiast</p>
+</section>
+
+<!-- EDUCATION -->
+<section id="edu" class="fade">
+  <h2>Education</h2>
+
+  <div class="timeline">
+
+    <div class="timeline-item card">
+      <h3>B.E EEE</h3>
+      <p>Jerusalem College of Engineering</p>
+      <p>2022 - 2026 | CGPA: 8.5</p>
+    </div>
+
+    <div class="timeline-item card">
+      <h3>Higher Secondary</h3>
+      <p>School Name</p>
+      <p>2020 - 2022 | 90%</p>
+    </div>
+
+    <div class="timeline-item card">
+      <h3>SSLC</h3>
+      <p>School Name</p>
+      <p>2020 | 95%</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="exp" class="fade">
+  <h2>Work Experience</h2>
+
+  <div class="timeline">
+
+    <div class="timeline-item card">
+      <h3>Frontend Developer</h3>
+      <p>Worked on UI design and web pages</p>
+    </div>
+
+    <div class="timeline-item card">
+      <h3>Intern</h3>
+      <p>Learned real-time development</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="fade">
+  <h2>Skills</h2>
+
+  <div class="skill">
+    <p>HTML</p>
+    <div class="bar"><div class="fill" style="--level:90%"></div></div>
+  </div>
+
+  <div class="skill">
+    <p>CSS</p>
+    <div class="bar"><div class="fill" style="--level:85%"></div></div>
+  </div>
+
+  <div class="skill">
+    <p>JavaScript</p>
+    <div class="bar"><div class="fill" style="--level:70%"></div></div>
+  </div>
+
+  <div class="skill">
+    <p>Python</p>
+    <div class="bar"><div class="fill" style="--level:80%"></div></div>
+  </div>
+
+</section>
+
+<script>
+// SCROLL ANIMATION
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add("show");
+    }
+  });
+});
+
+document.querySelectorAll(".fade").forEach(el=>obs.observe(el));
+</script>
+
+</body>
+  </html>
